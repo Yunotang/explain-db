@@ -1,0 +1,5 @@
+# 要公開到 GitHub Pages 的條目 id，一行一個。
+# 這是白名單：知識庫新增條目不會自動上架，必須寫在這裡。
+# 改完重跑：python build_site.py
+
+taiwan-corporate-tax

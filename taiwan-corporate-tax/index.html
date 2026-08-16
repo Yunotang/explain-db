@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣公司稅（營利事業租稅）主要摘要</title>
+<meta name="description" content="三關：營業稅 5%、營所稅 20%、未分配盈餘稅 5%，另有最低稅負 12%／15%，含法源條號與互動式試算網頁">
+<meta name="robots" content="index, follow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;}
+  img,svg{max-width:100%;}
+
+  .xp-banner{
+    max-width:51rem;margin:0 auto;padding:1rem 1.25rem;
+    font:500 0.86rem/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:#5A4522;background:#FDF3D8;border-bottom:1px solid #E8D5A0;
+  }
+  .xp-banner strong{display:block;font-size:0.94rem;margin-bottom:0.15rem;color:#7A5B18;}
+  .xp-banner a{color:inherit;}
+  @media (prefers-color-scheme:dark){
+    .xp-banner{color:#E6D6AE;background:#2E2716;border-bottom-color:#4A3F22;}
+    .xp-banner strong{color:#F0C46A;}
+  }
+</style>
+</head>
+<body>
+<div class="xp-banner"><strong>閱讀前請注意</strong>本頁資料查詢日期為 <b>2026-08-16</b>，相關法規與稅率每年修訂，數字可能已經變動。內容為觀念說明與簡化試算，<b>不構成稅務、法律或投資建議</b>；實際申報或決策請洽會計師、律師等專業人士，並以主管機關最新公告為準。</div>
+<style>
+  :root {
+    /* 白晝 —— 晴空、草原、奶油紙 */
+    --sky-hi: #BCDFF0;
+    --sky-lo: #E4F0E2;
+    --ground: #EFF3E4;
+    --surface: #FDFAEF;
+    --surface-2: #F1EEDC;
+    --ink: #2C3E31;
+    --ink-2: #4F6353;
+    --muted: #7D9181;
+    --line: #D9DCC2;
+    --tax: #C2543B;          /* 紅屋瓦 */
+    --keep: #6C9C4F;         /* 草原 */
+    --sun: #E3A93A;          /* 午後陽光 */
+    --keep-soft: #E4EED6;
+    --cloud: #FFFFFF;
+    --cloud-a: 0.92;
+    --shadow: 0 10px 28px -14px rgba(44, 62, 49, 0.38);
+    --focus: #6C9C4F;
+
+    --font-display: "Yu Mincho", "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    --font-body: "Yuanti TC", "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --font-num: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+    --wrap: 51rem;
+    --r: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      /* 夜 —— 星空、林影、燈籠 */
+      --sky-hi: #12283A;
+      --sky-lo: #16302F;
+      --ground: #0F1F22;
+      --surface: #1A2E31;
+      --surface-2: #223A3D;
+      --ink: #ECE6D2;
+      --ink-2: #C2CFC1;
+      --muted: #8CA398;
+      --line: #2E464A;
+      --tax: #E88A6C;
+      --keep: #9BC470;
+      --sun: #EFC46A;
+      --keep-soft: #1E3A31;
+      --cloud: #24424C;
+      --cloud-a: 0.75;
+      --shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+      --focus: #9BC470;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --sky-hi: #12283A;
+    --sky-lo: #16302F;
+    --ground: #0F1F22;
+    --surface: #1A2E31;
+    --surface-2: #223A3D;
+    --ink: #ECE6D2;
+    --ink-2: #C2CFC1;
+    --muted: #8CA398;
+    --line: #2E464A;
+    --tax: #E88A6C;
+    --keep: #9BC470;
+    --sun: #EFC46A;
+    --keep-soft: #1E3A31;
+    --cloud: #24424C;
+    --cloud-a: 0.75;
+    --shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+    --focus: #9BC470;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    background-image: linear-gradient(180deg, var(--sky-hi) 0rem, var(--sky-lo) 26rem, var(--ground) 40rem);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 1.25rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.4; }
+  h1 { font-size: clamp(1.9rem, 5.5vw, 2.8rem); letter-spacing: 0.01em; }
+  h2 { font-size: 1.45rem; }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0; }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    color: var(--muted);
+    font-family: var(--font-body);
+  }
+
+  .lede { color: var(--ink-2); font-size: 1.06rem; }
+  .note { color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  /* ---------- 天空 · Hero ---------- */
+  .sky {
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .sky > * { position: relative; z-index: 1; }
+
+  .clouds { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .clouds svg { position: absolute; fill: var(--cloud); opacity: var(--cloud-a); }
+  .c1 { top: 1.5rem; left: -6%; width: 15rem; animation: drift 78s linear infinite; }
+  .c2 { top: 7.5rem; right: -4%; width: 10rem; animation: drift 112s linear infinite reverse; }
+  .c3 { top: 15rem; left: 22%; width: 7rem; opacity: 0.55; animation: drift 94s linear infinite; }
+
+  @keyframes drift {
+    from { transform: translateX(-2.5rem); }
+    50%  { transform: translateX(2.5rem); }
+    to   { transform: translateX(-2.5rem); }
+  }
+
+  .sun-dot {
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 0.85rem color-mix(in srgb, var(--sun) 24%, transparent);
+  }
+
+  /* ---------- 區塊 ---------- */
+  section { display: flex; flex-direction: column; gap: 1.3rem; }
+  .sec-head { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  /* ---------- 滑桿 ---------- */
+  .controls { display: flex; flex-direction: column; gap: 1.5rem; }
+  .ctrl { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .ctrl-top label { font-size: 0.95rem; font-weight: 600; }
+  .ctrl-val {
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 0.9rem; color: var(--surface);
+    background: var(--keep); padding: 0.1rem 0.6rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ctrl-hint { font-size: 0.8rem; color: var(--muted); }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 24px; background: transparent; margin: 0; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--keep); border: 4px solid var(--surface);
+    box-shadow: 0 2px 6px -1px rgba(0,0,0,0.35);
+    margin-top: -8px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--keep); border: 4px solid var(--surface);
+    box-shadow: 0 2px 6px -1px rgba(0,0,0,0.35);
+  }
+  input[type="range"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 999px; }
+
+  /* ---------- 三關階梯 ---------- */
+  .stages { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    gap: 0.2rem 0.9rem;
+    align-items: baseline;
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+  }
+  .stage-no {
+    grid-row: span 2;
+    width: 2.1rem; height: 2.1rem;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    align-self: center;
+  }
+  .stage-name { font-weight: 600; font-size: 1rem; }
+  .stage-amt {
+    grid-row: span 2; align-self: center;
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 1.1rem; color: var(--tax); white-space: nowrap;
+  }
+  .stage-why { grid-column: 2 / 3; font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  .stage.total {
+    background: var(--keep-soft);
+    border: 1px solid color-mix(in srgb, var(--keep) 35%, transparent);
+  }
+  .stage.total .stage-no { background: var(--keep); border-color: var(--keep); color: var(--surface); }
+  .stage.total .stage-name { font-family: var(--font-display); font-size: 1.15rem; }
+  .stage.total .stage-amt { color: var(--keep); font-size: 1.4rem; }
+
+  /* ---------- 分配條 ---------- */
+  .bar-block { display: flex; flex-direction: column; gap: 0.7rem; }
+  .bar {
+    display: flex; height: 2.6rem;
+    border-radius: 999px; overflow: hidden;
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .bar > span {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-num); font-size: 0.73rem; color: var(--surface);
+    overflow: hidden; white-space: nowrap;
+    transition: width 400ms cubic-bezier(.3,.8,.4,1);
+  }
+  .seg-tax { background: var(--tax); }
+  .seg-ude { background: color-mix(in srgb, var(--tax) 62%, var(--sun)); }
+  .seg-keep { background: var(--keep); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: 0.8rem; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: -1px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar > span { transition: none; }
+    .clouds svg { animation: none; }
+  }
+
+  /* ---------- 三關卡片 ---------- */
+  .gates { display: flex; flex-direction: column; gap: 1.1rem; }
+  .gate {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: 1.4rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .gate-head { display: flex; align-items: baseline; gap: 0.85rem; flex-wrap: wrap; }
+  .gate-rate {
+    font-family: var(--font-num); font-size: 1.55rem;
+    color: var(--surface); background: var(--tax);
+    padding: 0.05rem 0.7rem; border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .gate p { font-size: 0.95rem; color: var(--ink-2); }
+
+  details { border-top: 1px solid var(--line); padding-top: 0.8rem; }
+  summary {
+    cursor: pointer; font-size: 0.83rem; color: var(--keep);
+    font-weight: 600; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "◈ "; color: var(--sun); }
+  details[open] summary::before { content: "◈ "; color: var(--keep); }
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  details > ul { margin-top: 0.65rem; font-size: 0.86rem; color: var(--ink-2); padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.32rem; }
+  details li::marker { color: var(--muted); }
+
+  /* ---------- 表格 ---------- */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.89rem; }
+  th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    background: var(--surface-2); font-size: 0.78rem; letter-spacing: 0.12em;
+    color: var(--muted); font-weight: 600;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td.law { font-family: var(--font-num); font-size: 0.79rem; color: var(--muted); }
+
+  /* ---------- 保底 ---------- */
+  .callout {
+    background: var(--keep-soft);
+    border: 1px solid color-mix(in srgb, var(--keep) 35%, transparent);
+    border-radius: var(--r);
+    padding: 1.35rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .callout p { font-size: 0.93rem; color: var(--ink-2); }
+  .callout .num { color: var(--tax); font-weight: 600; }
+
+  /* ---------- 草坡 ---------- */
+  .hill { display: block; width: 100%; height: auto; fill: var(--keep); opacity: 0.5; margin-bottom: -1px; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+
+  @media (max-width: 34rem) {
+    .stage { grid-template-columns: 1fr auto; }
+    .stage-no { display: none; }
+    .stage-why { grid-column: 1 / -1; }
+    .panel, .gate { padding: 1.2rem; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="sky">
+    <div class="clouds" aria-hidden="true">
+      <svg class="c1" viewBox="0 0 200 70"><path d="M28 66C11 66 0 56 0 44s10-21 23-22c3-13 15-22 29-22 11 0 21 6 26 15 5-4 11-6 18-6 14 0 26 10 29 24 1 0 3-1 4-1 12 0 21 8 21 18s-9 16-21 16H28Z"/></svg>
+      <svg class="c2" viewBox="0 0 200 70"><path d="M28 66C11 66 0 56 0 44s10-21 23-22c3-13 15-22 29-22 11 0 21 6 26 15 5-4 11-6 18-6 14 0 26 10 29 24 1 0 3-1 4-1 12 0 21 8 21 18s-9 16-21 16H28Z"/></svg>
+      <svg class="c3" viewBox="0 0 200 70"><path d="M28 66C11 66 0 56 0 44s10-21 23-22c3-13 15-22 29-22 11 0 21 6 26 15 5-4 11-6 18-6 14 0 26 10 29 24 1 0 3-1 4-1 12 0 21 8 21 18s-9 16-21 16H28Z"/></svg>
+    </div>
+
+    <div class="sun-dot" aria-hidden="true"></div>
+    <p class="eyebrow">中華民國 · 營利事業租稅</p>
+    <h1>一家公司賺的錢<br>會被課三次稅</h1>
+    <p class="lede">賣東西的時候、賺到錢的時候、賺了不發給股東的時候。拉動下面的滑桿，看看一間公司的錢究竟怎麼被切走。</p>
+  </header>
+
+  <!-- ===== 互動計算 ===== -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">動手玩玩看</p>
+      <h2>錢的旅程</h2>
+    </div>
+
+    <div class="panel">
+      <div class="controls">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="rev">一年賣了多少錢（營收）</label>
+            <span class="ctrl-val" id="rev-out">2,000 萬</span>
+          </div>
+          <input type="range" id="rev" min="100" max="10000" step="50" value="2000">
+          <p class="ctrl-hint">客人付給公司的總金額（未含營業稅）。</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="cost">成本費用佔營收比例</label>
+            <span class="ctrl-val" id="cost-out">75%</span>
+          </div>
+          <input type="range" id="cost" min="40" max="95" step="1" value="75">
+          <p class="ctrl-hint">進貨、房租、薪水等等。比例越高，公司賺得越少。</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="dist">稅後盈餘分給股東的比例</label>
+            <span class="ctrl-val" id="dist-out">0%</span>
+          </div>
+          <input type="range" id="dist" min="0" max="100" step="5" value="0">
+          <p class="ctrl-hint">留在公司不發出去的部分，明年要再被加課一次。</p>
+        </div>
+      </div>
+
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-no">一</div>
+          <div class="stage-name">營業稅（賣東西時）</div>
+          <div class="stage-amt num" id="vat">250,000</div>
+          <p class="stage-why" id="vat-why">向客人收 1,000,000，進貨時已被收 750,000，只有差額要交給國稅局。</p>
+        </div>
+
+        <div class="stage">
+          <div class="stage-no">二</div>
+          <div class="stage-name">營利事業所得稅（賺到錢時）</div>
+          <div class="stage-amt num" id="cit">1,000,000</div>
+          <p class="stage-why" id="cit-why">純賺 5,000,000，其中 20% 要繳出去。</p>
+        </div>
+
+        <div class="stage">
+          <div class="stage-no">三</div>
+          <div class="stage-name">未分配盈餘稅（錢沒發出去）</div>
+          <div class="stage-amt num" id="ude">200,000</div>
+          <p class="stage-why" id="ude-why">稅後剩 4,000,000，有 4,000,000 沒發出去，再加課 5%。</p>
+        </div>
+
+        <div class="stage total">
+          <div class="stage-no">＝</div>
+          <div class="stage-name">公司最後真正留下</div>
+          <div class="stage-amt num" id="final">3,800,000</div>
+          <p class="stage-why" id="final-why">純益 5,000,000 當中，有 24% 進了國庫。</p>
+        </div>
+      </div>
+
+      <div class="bar-block">
+        <div class="bar" id="bar">
+          <span class="seg-tax" id="seg-cit" style="width:20%"></span>
+          <span class="seg-ude" id="seg-ude" style="width:4%"></span>
+          <span class="seg-keep" id="seg-keep" style="width:76%"></span>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--tax)"></i>營利事業所得稅</span>
+          <span><i style="background:color-mix(in srgb, var(--tax) 62%, var(--sun))"></i>未分配盈餘稅</span>
+          <span><i style="background:var(--keep)"></i>公司與股東拿到的</span>
+        </div>
+        <p class="note">這條是「純益」的切法，營業稅不算在裡面 —— 那筆錢本來就是跟客人收的，公司只是幫忙轉交。實際上薪資這類支出拿不到進項發票、不能扣抵，所以真正要繳的營業稅會比模擬值高一些。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 三關詳解 ===== -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">三道關卡</p>
+      <h2>每一關分別在收什麼</h2>
+    </div>
+
+    <div class="gates">
+      <article class="gate">
+        <div class="gate-head">
+          <span class="gate-rate num">5%</span>
+          <h3>第一關 · 營業稅</h3>
+        </div>
+        <p>每賣 100 元，裡面有 5 元是幫政府代收的。公司真正要交的，只有「自己加上去那段價值」的 5%，因為進貨時被收的稅可以扣掉。賣到國外去是 0%，政府在鼓勵外銷。每兩個月結算一次。</p>
+        <details>
+          <summary>法源依據</summary>
+          <ul>
+            <li>加值型及非加值型營業稅法 第 10 條 —— 稅率 5%（法定區間 5%～10%）</li>
+            <li>同法 第 7 條 —— 外銷貨物、勞務適用零稅率</li>
+            <li>同法 第 11、12 條 —— 金融保險本業 2%／5%、特種飲食業 15%／25%</li>
+            <li>同法 第 35 條 —— 每 2 個月為一期，次期 15 日前申報</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="gate">
+        <div class="gate-head">
+          <span class="gate-rate num">20%</span>
+          <h3>第二關 · 營利事業所得稅</h3>
+        </div>
+        <p>一年收入扣掉成本費用後剩下的「純賺」，政府拿走 20%。純賺不到 12 萬元免繳。每年 5 月申報上一年度，9 月還要先預繳一次。去年賠的錢，往後 10 年賺的可以先拿來抵（要經會計師簽證並如期申報）。</p>
+        <details>
+          <summary>法源依據</summary>
+          <ul>
+            <li>所得稅法 第 5 條第 5 項 —— 稅率 20%，課稅所得 12 萬元以下免徵</li>
+            <li>同法 第 3 條 —— 境內公司課全球所得，外國公司只課台灣來源所得</li>
+            <li>同法 第 71 條 —— 每年 5 月 1 日至 5 月 31 日結算申報</li>
+            <li>同法 第 67 條 —— 9 月辦理暫繳</li>
+            <li>同法 第 39 條 —— 前 10 年虧損得自本年純益扣除</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="gate">
+        <div class="gate-head">
+          <span class="gate-rate num">5%</span>
+          <h3>第三關 · 未分配盈餘稅</h3>
+        </div>
+        <p>公司賺了錢卻一直放著不分紅，隔年就要就那筆錢再多繳 5%。用意是讓公司把錢「發出去或拿去投資」，不要囤著。如果拿去做實質投資（買設備、蓋廠房），符合條件的部分可以不被加課。</p>
+        <details>
+          <summary>法源依據</summary>
+          <ul>
+            <li>所得稅法 第 66 條之 9 —— 未分配盈餘加徵 5%</li>
+            <li>產業創新條例 第 23 條之 3 —— 實質投資得自未分配盈餘減除</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 保底機制 ===== -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">還有一道保險</p>
+      <h2>最低稅負制</h2>
+    </div>
+    <div class="callout">
+      <p>有些公司靠各種租稅優惠，算一算幾乎不用繳稅。政府說：不行，至少要繳一點。於是另外用一套算法 —— 稅率 <span class="num">12%</span>，先扣 <span class="num">60 萬</span>，如果算出來比正常稅額高，就補中間的差額。</p>
+      <p><strong>2025 年度起的新規定：</strong>全球年收入超過 <span class="num">7.5 億歐元</span>的大型跨國集團，在台灣的公司這個比率提高到 <span class="num">15%</span>，配合國際上的「全球最低稅負制」。一般中小企業完全不受影響。</p>
+      <details>
+        <summary>法源依據</summary>
+        <ul>
+          <li>所得基本稅額條例 第 7 條 —— 基本所得額的計算（加回證券交易所得、免稅所得等）</li>
+          <li>同法 第 8 條 —— 扣除額與徵收率授權訂定</li>
+          <li>財政部「營利事業所得基本稅額之徵收率」公告 —— 符合全球最低稅負門檻者 15%，其餘 12%</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 其他情況 ===== -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">路上還會遇到</p>
+      <h2>其他常見情況</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>情況</th><th>怎麼收</th><th>法源</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>付錢給外國公司</td>
+            <td>付款當下先扣一筆稅：股利 21%、權利金與技術服務 20%、利息 15%／20%、租金 20%。有租稅協定的國家可以更低。</td>
+            <td class="law">所得稅法 第 88、89 條；各類所得扣繳率標準 第 3 條</td>
+          </tr>
+          <tr>
+            <td>公司賣房地產</td>
+            <td>持有越短抽越重 —— 2 年內 45%、2 至 5 年 35%、超過 5 年 20%（外國公司為 45%／35%）。</td>
+            <td class="law">所得稅法 第 24 條之 5</td>
+          </tr>
+          <tr>
+            <td>錢放在海外子公司</td>
+            <td>放在低稅率地區的話，就算沒匯回台灣，也視為已經分配、要在台灣課稅。2023 年度起施行。</td>
+            <td class="law">所得稅法 第 43 條之 3（CFC）</td>
+          </tr>
+          <tr>
+            <td>跟關係企業交易</td>
+            <td>價格必須符合常規，達一定規模要備妥移轉訂價報告與集團主檔、國別報告。</td>
+            <td class="law">所得稅法 第 43 條之 1；移轉訂價查核準則</td>
+          </tr>
+          <tr>
+            <td>做研發、買智慧機械</td>
+            <td>可以直接折抵應繳稅額（研發當年度 15% 或分 3 年 10%）。</td>
+            <td class="law">產業創新條例 第 10 條、第 10 條之 1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <svg class="hill" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90V58c60-26 118-30 174-12 56 18 96 26 120 24 34-3 62-22 84-56 22-34 58-24 106 30 32 36 76 46 132 30 40-11 68-14 84-9v25Z"/>
+  </svg>
+
+  <footer>
+    <p class="note">本頁為觀念說明用途，數字為簡化模型，未計入未分配盈餘的法定盈餘公積扣除、無進項憑證支出、各項投抵與稅額扣抵等因素。實際申報請洽會計師或查閱財政部最新函釋。稅法細節每年都會微調。</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var WAN = 10000;
+    var el = function (id) { return document.getElementById(id); };
+    var rev = el('rev'), cost = el('cost'), dist = el('dist');
+
+    var nf = new Intl.NumberFormat('en-US');
+    function money(n) { return nf.format(Math.round(n)); }
+    function pct(n) { return (Math.round(n * 10) / 10) + '%'; }
+
+    function render() {
+      var revenue = Number(rev.value) * WAN;
+      var costRate = Number(cost.value) / 100;
+      var distRate = Number(dist.value) / 100;
+
+      var costs = revenue * costRate;
+      var profit = revenue - costs;
+
+      // 第一關：營業稅（假設成本皆取得可扣抵進項憑證）
+      var outputVat = revenue * 0.05;
+      var inputVat = costs * 0.05;
+      var vat = outputVat - inputVat;
+
+      // 第二關：營所稅
+      var cit = profit <= 120000 ? 0 : profit * 0.20;
+      var afterCit = profit - cit;
+
+      // 第三關：未分配盈餘稅
+      var distributed = afterCit * distRate;
+      var retained = afterCit - distributed;
+      var ude = retained * 0.05;
+
+      var kept = afterCit - ude;
+      var totalTax = cit + ude;
+      var burden = profit > 0 ? (totalTax / profit) * 100 : 0;
+
+      el('rev-out').textContent = nf.format(Number(rev.value)) + ' 萬';
+      el('cost-out').textContent = cost.value + '%';
+      el('dist-out').textContent = dist.value + '%';
+
+      el('vat').textContent = money(vat);
+      el('vat-why').textContent =
+        '向客人收 ' + money(outputVat) + '，進貨時已被收 ' + money(inputVat) + '，只有差額要交給國稅局。';
+
+      el('cit').textContent = money(cit);
+      el('cit-why').textContent = profit <= 120000
+        ? '純賺 ' + money(profit) + '，沒超過 12 萬元的門檻，免繳。'
+        : '純賺 ' + money(profit) + '，其中 20% 要繳出去。';
+
+      el('ude').textContent = money(ude);
+      el('ude-why').textContent = distRate >= 1
+        ? '稅後剩 ' + money(afterCit) + '，全部發給股東了，這關不用繳。'
+        : '稅後剩 ' + money(afterCit) + '，有 ' + money(retained) + ' 沒發出去，再加課 5%。';
+
+      el('final').textContent = money(kept);
+      el('final-why').textContent =
+        '純益 ' + money(profit) + ' 當中，有 ' + pct(burden) + ' 進了國庫。';
+
+      var wCit = profit > 0 ? (cit / profit) * 100 : 0;
+      var wUde = profit > 0 ? (ude / profit) * 100 : 0;
+      var wKeep = 100 - wCit - wUde;
+
+      var segCit = el('seg-cit'), segUde = el('seg-ude'), segKeep = el('seg-keep');
+      segCit.style.width = wCit + '%';
+      segUde.style.width = wUde + '%';
+      segKeep.style.width = wKeep + '%';
+      segCit.textContent = wCit >= 14 ? pct(wCit) : '';
+      segUde.textContent = wUde >= 14 ? pct(wUde) : '';
+      segKeep.textContent = wKeep >= 20 ? '留下 ' + pct(wKeep) : '';
+    }
+
+    [rev, cost, dist].forEach(function (s) {
+      s.addEventListener('input', render);
+    });
+
+    render();
+  })();
+</script>
+
+</body>
+</html>

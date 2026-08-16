@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解說庫</title>
+<meta name="description" content="把一個主題拆成看得懂的樣子：摘要、白話版、可以動手玩的互動頁。">
+<style>
+
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;}
+  img,svg{max-width:100%;}
+
+:root{
+  --ground:#EFF3E4;--sky:#BCDFF0;--surface:#FDFAEF;--ink:#2C3E31;--ink2:#4F6353;
+  --muted:#7D9181;--line:#D9DCC2;--keep:#6C9C4F;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0F1F22;--sky:#12283A;--surface:#1A2E31;--ink:#ECE6D2;--ink2:#C2CFC1;
+    --muted:#8CA398;--line:#2E464A;--keep:#9BC470;
+  }
+}
+body{
+  background:var(--ground);
+  background-image:linear-gradient(180deg,var(--sky) 0,var(--ground) 22rem);
+  background-repeat:no-repeat;color:var(--ink);
+  font-family:"Yuanti TC","Hiragino Maru Gothic ProN","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.8;
+}
+.xp-wrap{max-width:46rem;margin:0 auto;padding:5rem 1.25rem 5rem;}
+h1{font-family:"Yu Mincho","Noto Serif TC","Songti TC",Georgia,serif;font-size:clamp(2rem,6vw,2.8rem);margin:0 0 .6rem;}
+.xp-tag{color:var(--ink2);margin:0 0 3rem;font-size:1.05rem;}
+ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem;}
+li a{
+  display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:1.4rem 1.5rem;text-decoration:none;color:inherit;
+  box-shadow:0 10px 28px -14px rgba(0,0,0,.35);transition:transform 180ms ease;
+}
+li a:hover,li a:focus-visible{transform:translateY(-2px);}
+li a:focus-visible{outline:3px solid var(--keep);outline-offset:3px;}
+h2{font-family:"Yu Mincho","Noto Serif TC","Songti TC",Georgia,serif;font-size:1.25rem;margin:0 0 .4rem;}
+li p{margin:0 0 .6rem;color:var(--ink2);font-size:.93rem;}
+.xp-date{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--muted);}
+footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem;}
+@media (prefers-reduced-motion:reduce){li a{transition:none;}}
+</style>
+</head>
+<body>
+<div class="xp-wrap">
+<h1>解說庫</h1>
+<p class="xp-tag">把一個主題拆成看得懂的樣子：摘要、白話版、可以動手玩的互動頁。</p>
+<ul>
+<li><a href="taiwan-corporate-tax/"><h2>台灣公司稅（營利事業租稅）主要摘要</h2><p>三關：營業稅 5%、營所稅 20%、未分配盈餘稅 5%，另有最低稅負 12%／15%，含法源條號與互動式試算網頁</p><span class="xp-date">2026-08-16 製作</span></a></li>
+</ul>
+<footer>各頁內容為觀念說明，附有查詢日期，不構成專業建議。法規與數字請以主管機關最新公告為準。</footer>
+</div>
+</body>
+</html>
