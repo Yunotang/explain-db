@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>員工退休時面臨的稅務法規（台灣）</title>
+<meta name="description" content="勞保老年給付全額免稅；勞退新制與舊制、資遣費屬退職所得，115年度一次領206,000×年資免稅、414,000×年資內半數計，分期領全年減894,000；自提6%當年不計入薪資；勞退專戶餘額計入遺產、勞保遺屬給付不計入">
+<meta name="robots" content="index, follow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;}
+  img,svg{max-width:100%;}
+
+  .xp-banner{
+    max-width:51rem;margin:0 auto;padding:1rem 1.25rem;
+    font:500 0.86rem/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:#5A4522;background:#FDF3D8;border-bottom:1px solid #E8D5A0;
+  }
+  .xp-banner strong{display:block;font-size:0.94rem;margin-bottom:0.15rem;color:#7A5B18;}
+  .xp-banner a{color:inherit;}
+  @media (prefers-color-scheme:dark){
+    .xp-banner{color:#E6D6AE;background:#2E2716;border-bottom-color:#4A3F22;}
+    .xp-banner strong{color:#F0C46A;}
+  }
+</style>
+</head>
+<body>
+<div class="xp-banner"><strong>閱讀前請注意</strong>本頁資料查詢日期為 <b>2026-08-16</b>，相關法規與稅率每年修訂，數字可能已經變動。內容為觀念說明與簡化試算，<b>不構成稅務、法律或投資建議</b>；實際申報或決策請洽會計師、律師等專業人士，並以主管機關最新公告為準。</div>
+<style>
+/* ══ tokens：淺色＝白天的客廳 ══════════════════════════════════ */
+:root{
+  --paper:#FFF6E3;
+  --dot:rgba(233,163,86,.30);
+  --surface:#FFFDF5;
+  --surface-2:#FDF0D6;
+  --ink:#4A3524;
+  --ink-2:#7A6247;
+  --ink-3:#A08A6C;
+  --shadow-ink:#4A3524;
+  --line-soft:#E8D6B4;
+
+  --accent:#E8703A;      /* 小丸子的髮色 */
+  --accent-soft:#FBDCCB;
+  --pink:#F49AB0;        /* 腮紅 */
+  --pink-soft:#FCE2E8;
+  --sky:#86C1DE;
+  --free:#6FA84F;        /* 免稅 */
+  --free-soft:#E2F0D6;
+  --half:#EAA81E;        /* 半數計入 */
+  --half-soft:#FBEBC4;
+  --full:#D9453D;        /* 全數計入 */
+  --full-soft:#FBDCDA;
+  --bubble:#FFFDF5;
+
+  --round:"Yuanti TC","圓體-繁","Hiragino Maru Gothic ProN","Segoe UI Rounded",
+          "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#2B211A;
+    --dot:rgba(232,112,58,.22);
+    --surface:#3A2D24;
+    --surface-2:#463629;
+    --ink:#FCEBD2;
+    --ink-2:#D6BE9F;
+    --ink-3:#A88F72;
+    --shadow-ink:#170F0A;
+    --line-soft:#584634;
+
+    --accent:#FF9057;
+    --accent-soft:#5A3524;
+    --pink:#F7A9BC;
+    --pink-soft:#553038;
+    --sky:#9BD0EA;
+    --free:#96CE72;
+    --free-soft:#33452A;
+    --half:#F5C453;
+    --half-soft:#5A4520;
+    --full:#F4776D;
+    --full-soft:#5A2B28;
+    --bubble:#3A2D24;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#2B211A;
+  --dot:rgba(232,112,58,.22);
+  --surface:#3A2D24;
+  --surface-2:#463629;
+  --ink:#FCEBD2;
+  --ink-2:#D6BE9F;
+  --ink-3:#A88F72;
+  --shadow-ink:#170F0A;
+  --line-soft:#584634;
+
+  --accent:#FF9057;
+  --accent-soft:#5A3524;
+  --pink:#F7A9BC;
+  --pink-soft:#553038;
+  --sky:#9BD0EA;
+  --free:#96CE72;
+  --free-soft:#33452A;
+  --half:#F5C453;
+  --half-soft:#5A4520;
+  --full:#F4776D;
+  --full-soft:#5A2B28;
+  --bubble:#3A2D24;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1.3px, transparent 1.4px);
+  background-size:13px 13px;
+  color:var(--ink);
+  font-family:var(--round);
+  font-size:16.5px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 90px}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{margin:0;font-weight:800;line-height:1.32;text-wrap:balance;letter-spacing:.02em}
+h1{font-size:clamp(2rem,6vw,3.15rem);letter-spacing:.04em}
+h2{font-size:clamp(1.35rem,3.4vw,1.8rem)}
+h3{font-size:1.06rem}
+p{margin:0}
+a{color:var(--accent);font-weight:700;text-underline-offset:3px;text-decoration-thickness:2px}
+
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ── 漫畫分格 ─────────────────────────────────────────────── */
+.panel{
+  background:var(--surface);
+  border:3px solid var(--ink);
+  border-radius:18px;
+  box-shadow:6px 6px 0 var(--shadow-ink);
+}
+
+/* ── 便條紙標籤 ───────────────────────────────────────────── */
+.tag{
+  display:inline-block;align-self:flex-start;
+  background:var(--half);color:#3A2A16;
+  border:2.5px solid var(--ink);border-radius:7px;
+  padding:2px 13px;font-size:.78rem;font-weight:800;letter-spacing:.09em;
+  transform:rotate(-1.6deg);
+}
+.tag.pink{background:var(--pink);color:#40222A}
+.tag.sky{background:var(--sky);color:#1D3542}
+
+/* ── header：集中線 ───────────────────────────────────────── */
+header{position:relative;padding:70px 0 30px;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+header::before{
+  content:"";position:absolute;top:-120px;left:50%;width:820px;height:520px;
+  transform:translateX(-50%);
+  background:repeating-conic-gradient(from 0deg at 50% 50%,
+    var(--accent) 0deg 1.1deg, transparent 1.1deg 5deg);
+  opacity:.11;
+  -webkit-mask-image:radial-gradient(closest-side,transparent 26%,#000 78%);
+  mask-image:radial-gradient(closest-side,transparent 26%,#000 78%);
+  pointer-events:none;
+}
+header > *{position:relative}
+h1 .hl{
+  background:linear-gradient(transparent 62%, var(--half) 62% 92%, transparent 92%);
+  padding:0 .08em;
+}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:52ch;font-weight:500}
+
+/* ── 年度切換 ─────────────────────────────────────────────── */
+.yearbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--paper);
+  border-bottom:3px solid var(--ink);
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  padding:11px 0;margin-bottom:34px;
+}
+.yearbar .lbl{font-size:.82rem;font-weight:700;color:var(--ink-2)}
+
+.seg{display:inline-flex;gap:7px;flex-wrap:wrap}
+.seg button{
+  appearance:none;cursor:pointer;font-family:var(--round);font-weight:700;
+  font-size:.84rem;padding:6px 15px;line-height:1.45;
+  background:var(--surface);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:999px;
+  box-shadow:3px 3px 0 var(--shadow-ink);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.seg button:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow-ink)}
+.seg button[aria-pressed="true"]{
+  background:var(--accent);color:#3A2012;
+  transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow-ink);
+}
+.yearnote{font-size:.79rem;color:var(--ink-2);font-family:var(--mono);font-weight:600}
+
+/* ── section ──────────────────────────────────────────────── */
+section{display:flex;flex-direction:column;gap:22px;padding:44px 0}
+.shead{display:flex;flex-direction:column;gap:10px}
+.shead p{color:var(--ink-2);max-width:56ch}
+.wavy{
+  height:9px;width:130px;
+  background:radial-gradient(circle at 8px 12px, transparent 7px, var(--accent) 7px 9px, transparent 9px) 0 0/16px 9px repeat-x;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px}
+.card{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.card .cap{
+  padding:7px 16px;border-bottom:3px solid var(--ink);
+  font-size:.75rem;font-weight:800;letter-spacing:.08em;color:#3A2A16;
+}
+.cap.free{background:var(--free)}
+.cap.tax{background:var(--full);color:#fff}
+.cap.mix{background:var(--half)}
+:root[data-theme="dark"] .cap.tax,
+:root:not([data-theme="light"]) .cap.tax{color:#3A1C19}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card p{font-size:.92rem;color:var(--ink-2)}
+.card .src{font-size:.78rem;color:var(--ink-3);font-weight:600;margin-top:auto}
+
+/* ── 計算機 ───────────────────────────────────────────────── */
+.calc-head{
+  padding:15px 20px;border-bottom:3px dashed var(--line-soft);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.calc-body{padding:22px 20px;display:flex;flex-direction:column;gap:24px}
+
+.field{display:flex;flex-direction:column;gap:9px}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.field-top label{font-size:.88rem;font-weight:700;color:var(--ink-2)}
+.val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.08rem;font-weight:700}
+.val small{font-size:.76rem;color:var(--ink-3)}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--surface-2);border:2.5px solid var(--ink);border-radius:999px}
+input[type=range]::-moz-range-track{height:8px;background:var(--surface-2);border:2.5px solid var(--ink);border-radius:999px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:23px;height:23px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--ink);margin-top:-10px;
+}
+input[type=range]::-moz-range-thumb{
+  width:23px;height:23px;border-radius:50%;background:var(--accent);border:3px solid var(--ink);
+}
+select{
+  font-family:var(--round);font-size:.92rem;font-weight:700;
+  background:var(--surface-2);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:9px;padding:7px 11px;cursor:pointer;
+}
+
+/* 三段條 */
+.bar{
+  display:flex;height:44px;border-radius:12px;overflow:hidden;
+  border:3px solid var(--ink);background:var(--surface-2);
+}
+.bar span{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.74rem;font-weight:700;color:#3A2A16;
+  transition:width .3s cubic-bezier(.34,1.3,.5,1);min-width:0;overflow:hidden;white-space:nowrap;
+}
+.bar .b-free{background:var(--free)}
+.bar .b-half{background:var(--half)}
+.bar .b-full{background:var(--full);color:#fff}
+:root[data-theme="dark"] .bar .b-full,
+:root:not([data-theme="light"]) .bar .b-full{color:#3A1C19}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;border:2px solid var(--ink);margin-right:7px;vertical-align:-2px}
+
+/* 讀數 */
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
+.stat{
+  background:var(--surface-2);border:3px solid var(--ink);border-radius:13px;
+  padding:13px 16px;display:flex;flex-direction:column;gap:2px;
+}
+.stat .k{font-size:.76rem;font-weight:700;color:var(--ink-3);letter-spacing:.05em}
+.stat .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.3rem;font-weight:700;line-height:1.4}
+.stat.hi{background:var(--full-soft)}
+.stat.hi .v{color:var(--full)}
+.stat.ok{background:var(--free-soft)}
+.stat.ok .v{color:var(--free)}
+
+/* 對話框 */
+.bubble{
+  position:relative;background:var(--bubble);
+  border:3px solid var(--ink);border-radius:20px;
+  padding:15px 19px;font-size:.94rem;margin-top:13px;
+}
+.bubble::before,.bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.bubble::before{top:-17px;left:34px;border-width:0 14px 17px 14px;border-color:transparent transparent var(--ink) transparent}
+.bubble::after{top:-12px;left:37px;border-width:0 11px 13px 11px;border-color:transparent transparent var(--bubble) transparent}
+.bubble.good{background:var(--free-soft)}
+.bubble.good::after{border-bottom-color:var(--free-soft)}
+.bubble.warn{background:var(--half-soft)}
+.bubble.warn::after{border-bottom-color:var(--half-soft)}
+
+/* 無言的三條直線 */
+.mute{display:none;gap:6px;align-items:flex-end;height:19px;margin-bottom:2px}
+.mute.on{display:flex}
+.mute i{display:block;width:3.5px;border-radius:2px;background:var(--ink-2)}
+.mute i:nth-child(1){height:13px}
+.mute i:nth-child(2){height:19px}
+.mute i:nth-child(3){height:15px}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.mode-only{display:none}
+.mode-only.on{display:flex}
+.dash{border:0;border-top:3px dashed var(--line-soft);margin:2px 0}
+
+/* ── 對照格 ───────────────────────────────────────────────── */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.vs > div{padding:18px;display:flex;flex-direction:column;gap:11px}
+.vs .who{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--ink-3)}
+.vs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:.92rem}
+.vs dt{color:var(--ink-3);font-weight:700}
+.vs dd{margin:0;font-weight:700}
+.vs p{font-size:.88rem;color:var(--ink-2)}
+
+/* ── 表格 ─────────────────────────────────────────────────── */
+.scroll-x{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:6px 6px 0 var(--shadow-ink)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{text-align:left;padding:12px 15px;border-bottom:2px solid var(--line-soft);vertical-align:top}
+th{font-size:.79rem;letter-spacing:.06em;color:#3A2A16;font-weight:800;background:var(--half);border-bottom:3px solid var(--ink)}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+
+/* ── 出處摺頁 ─────────────────────────────────────────────── */
+details{border:3px solid var(--ink);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:4px 4px 0 var(--shadow-ink)}
+summary{cursor:pointer;padding:12px 16px;font-size:.87rem;font-weight:700;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:9px}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"?";display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;flex:none;border-radius:50%;
+  background:var(--pink);color:#40222A;border:2.5px solid var(--ink);
+  font-size:.72rem;font-weight:800;
+}
+details[open] summary{border-bottom:3px dashed var(--line-soft)}
+.det-body{padding:15px 17px;font-size:.88rem;color:var(--ink-2);display:flex;flex-direction:column;gap:10px}
+.det-body ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+
+footer{
+  margin-top:44px;padding:20px 22px;font-size:.83rem;color:var(--ink-2);
+  display:flex;flex-direction:column;gap:9px;
+  border:3px dashed var(--ink);border-radius:16px;background:var(--surface);
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+
+<div class="wrap">
+
+  <header>
+    <span class="tag pink">所得稅法 §14 I 第 9 類 · 財政部公告</span>
+    <h1>退休金<span class="hl">要繳多少稅</span>？</h1>
+    <p class="lede">退休那天，你會拿到好幾筆長得很像的錢。可是國稅局看它們的眼神完全不同 —— 有的一毛不課，有的按年資給你免稅額度，有的你早在幾十年前就先繳過了。拉拉下面的滑桿，看看自己那筆會落在哪裡。</p>
+  </header>
+
+  <div class="yearbar">
+    <span class="lbl">適用年度</span>
+    <div class="seg" role="group" aria-label="選擇適用年度">
+      <button type="button" id="y115" aria-pressed="true">115 年度（2026 領）</button>
+      <button type="button" id="y114" aria-pressed="false">114 年度（2025 領）</button>
+    </div>
+    <span class="yearnote" id="yearNote">2027 年 5 月申報</span>
+  </div>
+
+  <!-- ══ 1 ══ -->
+  <section>
+    <div class="shead">
+      <span class="tag">第一格 · 先分清楚錢從哪來</span>
+      <h2>同樣是退休領的錢，稅法分成三種看</h2>
+      <div class="wavy"></div>
+      <p>最常見的誤會，是把免稅的勞保給付也算進應稅所得，然後被自己嚇一大跳。先確認錢的來源，再談算法。</p>
+    </div>
+
+    <div class="cards">
+      <div class="card panel">
+        <div class="cap free">全額免稅</div>
+        <div class="body">
+          <h3>勞保老年給付</h3>
+          <p>不論一次請領「老年一次金」或按月領「老年年金」，全額免納綜合所得稅。法律把它當保險理賠，不是你的所得。</p>
+          <span class="src">所得稅法 §4 I 第 7 款</span>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="cap tax">課稅 · 有年資免稅額</div>
+        <div class="body">
+          <h3>勞退新制個人專戶</h3>
+          <p>雇主提繳的 6%、你自提的部分，加上這些年的投資收益，全部屬「退職所得」。要課稅，但可減除按年資計算的定額免稅。</p>
+          <span class="src">所得稅法 §14 I 第 9 類</span>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="cap tax">課稅 · 有年資免稅額</div>
+        <div class="body">
+          <h3>舊制勞退與資遣費</h3>
+          <p>依勞基法領取的退休金、被資遣拿到的資遣費，同樣歸類為退職所得，適用同一套定額免稅。</p>
+          <span class="src">勞基法 §55、§17；所得稅法 §14 I 第 9 類</span>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="cap mix">部分免稅</div>
+        <div class="body">
+          <h3>公教退撫</h3>
+          <p>舊制退休金算退職所得要課稅；新制中「你自己繳過、當年已計入薪資課稅」的那部分，領取時免再課，避免重複課稅。</p>
+          <span class="src">所得稅法 §14 I 第 9 類但書</span>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="cap free">提繳當年免稅</div>
+        <div class="body">
+          <h3>勞退自提 6%</h3>
+          <p>每月工資 6% 以內自願提繳，當年度不計入薪資所得。等於現在免一次、將來領出來時再吃一次年資免稅額。</p>
+          <span class="src">勞工退休金條例 §14 III</span>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="cap mix">不能扣的東西</div>
+        <div class="body">
+          <h3>薪資特別扣除額用不到</h3>
+          <p>退職所得不是薪資所得，<strong>不得減除薪資所得特別扣除額</strong>。試算時多扣這一筆，是最常見的低估來源。</p>
+          <span class="src">所得稅法 §14 I 第 3 類 vs 第 9 類</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 2 ══ -->
+  <section>
+    <div class="shead">
+      <span class="tag sky">第二格 · 動手玩玩看</span>
+      <h2>你的退休金，有多少要課稅</h2>
+      <div class="wavy"></div>
+      <p>定額免稅是三段式的：一段完全免、一段只算一半、一段全額計入。年資是乘數 —— 做越久，前兩段被撐得越開。</p>
+    </div>
+
+    <div class="panel">
+      <div class="calc-head">
+        <div class="seg" role="group" aria-label="選擇領取方式">
+          <button type="button" id="mLump" aria-pressed="true">一次領</button>
+          <button type="button" id="mInst" aria-pressed="false">分期領</button>
+          <button type="button" id="mBoth" aria-pressed="false">兼領</button>
+        </div>
+        <span class="yearnote" id="ruleNote"></span>
+      </div>
+
+      <div class="calc-body">
+
+        <div class="field mode-only on" id="fYears">
+          <div class="field-top">
+            <label for="years">退職服務年資</label>
+            <span class="val"><span id="yearsOut">30</span> <small>年</small></span>
+          </div>
+          <input type="range" id="years" min="1" max="45" step="1" value="30">
+        </div>
+
+        <div class="field mode-only on" id="fLump">
+          <div class="field-top">
+            <label for="lump">一次領取總額</label>
+            <span class="val">NT$ <span id="lumpOut">7,000,000</span></span>
+          </div>
+          <input type="range" id="lump" min="0" max="30000000" step="50000" value="7000000">
+        </div>
+
+        <div class="field mode-only" id="fInst">
+          <div class="field-top">
+            <label for="inst">分期領取 · 全年領取總額</label>
+            <span class="val">NT$ <span id="instOut">600,000</span></span>
+          </div>
+          <input type="range" id="inst" min="0" max="3000000" step="10000" value="600000">
+        </div>
+
+        <div class="field">
+          <div class="bar" id="bar" role="img" aria-label="退職所得三段免稅結構圖">
+            <span class="b-free" id="segFree"></span>
+            <span class="b-half" id="segHalf"></span>
+            <span class="b-full" id="segFull"></span>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--free)"></i>免稅（所得額 0）</span>
+            <span><i style="background:var(--half)"></i>半數計入</span>
+            <span><i style="background:var(--full)"></i>全數計入</span>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="stat ok">
+            <span class="k">可減除的免稅金額</span>
+            <span class="v" id="oFree">—</span>
+          </div>
+          <div class="stat hi">
+            <span class="k">應計入所得額</span>
+            <span class="v" id="oTax">—</span>
+          </div>
+          <div class="stat">
+            <span class="k">免稅比例</span>
+            <span class="v" id="oPct">—</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="mute" id="mute" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="bubble" id="verdict"></p>
+        </div>
+
+        <div class="mode-only on" id="fSpread" style="flex-direction:column;gap:14px">
+          <hr class="dash">
+          <div class="field">
+            <div class="field-top">
+              <label for="spread">如果同一筆錢改成分期領，平均分成幾年</label>
+              <span class="val"><span id="spreadOut">10</span> <small>年</small></span>
+            </div>
+            <input type="range" id="spread" min="2" max="30" step="1" value="10">
+          </div>
+          <p class="bubble good" id="spreadVerdict"></p>
+        </div>
+
+      </div>
+    </div>
+
+    <details>
+      <summary>這三段門檻的法源與確切數字</summary>
+      <div class="det-body">
+        <ul>
+          <li><strong>115 年度</strong>（2026 年領取，2027 年 5 月申報）：一次領取 <span class="num">206,000</span> × 年資以下免稅；逾此、未達 <span class="num">414,000</span> × 年資部分以半數計；超過部分全數計。分期領取全年總額減 <span class="num">894,000</span>。</li>
+          <li><strong>114 年度</strong>（2025 年領取，2026 年 5 月申報；113 年度同）：一次領取門檻為 <span class="num">198,000</span> 與 <span class="num">398,000</span> × 年資；分期領取減除 <span class="num">859,000</span>。</li>
+          <li>調升原因：115 年度適用之平均消費者物價指數較 113 年度上漲 <span class="num">4.13%</span>，逾所得稅法 §5-1 規定之 3% 調整門檻。</li>
+          <li><strong>年資計算</strong>：未滿一年以一年計；滿一年另有畸零月數者，六個月以上以一年計，未滿六個月以半年計。</li>
+          <li><strong>兼領</strong>：依一次領與分期領占退職所得總額之比例，分別計算兩者可減除金額 —— 上方「兼領」模式即依此按比例攤算。</li>
+          <li>依據：所得稅法第 14 條第 1 項第 9 類；財政部 114 年 11 月 27 日台財稅字第 11404664070 號公告。
+            <a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139">財政部公告原文</a>、<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/which-income/O9EmLJZ">稅務入口網計算說明</a></li>
+          <li>本頁只計算「應計入所得額」，不是最終稅金。最終稅額還要併入當年度綜合所得總額，減除免稅額與扣除額後，按累進稅率計算。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 3 ══ -->
+  <section>
+    <div class="shead">
+      <span class="tag">第三格 · 退休之前就能做的事</span>
+      <h2>自提 6%：現在少繳，將來再扣一次</h2>
+      <div class="wavy"></div>
+      <p>自願提繳的部分，當年度直接不計入薪資所得。稅率越高的人省得越多 —— 這是少數「當下免稅、領取時還能再吃一次免稅額」的合法遞延工具。</p>
+    </div>
+
+    <div class="panel">
+      <div class="calc-body">
+        <div class="pair">
+          <div class="field">
+            <div class="field-top">
+              <label for="wage">每月工資（提繳工資分級上限 150,000）</label>
+              <span class="val">NT$ <span id="wageOut">60,000</span></span>
+            </div>
+            <input type="range" id="wage" min="30000" max="200000" step="1000" value="60000">
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="rate">你的綜所稅邊際稅率</label>
+            </div>
+            <select id="rate">
+              <option value="0.05">5%</option>
+              <option value="0.12">12%</option>
+              <option value="0.20" selected>20%</option>
+              <option value="0.30">30%</option>
+              <option value="0.40">40%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="stat">
+            <span class="k">全年自提金額</span>
+            <span class="v" id="sAmt">—</span>
+          </div>
+          <div class="stat ok">
+            <span class="k">當年度省下的稅</span>
+            <span class="v" id="sSave">—</span>
+          </div>
+          <div class="stat">
+            <span class="k">提繳 20 年累計省稅</span>
+            <span class="v" id="sSave20">—</span>
+          </div>
+        </div>
+        <p class="bubble warn" id="sVerdict"></p>
+      </div>
+    </div>
+
+    <details>
+      <summary>自提 6% 的法源與限制</summary>
+      <div class="det-body">
+        <ul>
+          <li>勞工退休金條例第 14 條第 3 項：勞工得在其每月工資 6% 範圍內自願提繳退休金，<strong>不計入提繳年度薪資所得課稅</strong>。</li>
+          <li>提繳基數以「勞工退休金月提繳工資分級表」為準，目前最高一級為 <span class="num">150,000</span> 元，因此每月自提上限為 <span class="num">9,000</span> 元、全年 <span class="num">108,000</span> 元。</li>
+          <li>軍公教人員自 110 年 1 月 1 日起，繳付之退撫基金自付額亦不計入薪資收入課稅，該段年資對應之給與於領取時才課退職所得。</li>
+          <li>此處僅估算所得稅節省，未計入專戶的投資收益（保證收益不低於當地銀行二年期定期存款利率）。</li>
+          <li>參考：<a href="https://www.bli.gov.tw/0108501.html">勞保局 · 個人自願提繳退休金</a></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 4 ══ -->
+  <section>
+    <div class="shead">
+      <span class="tag pink">第四格 · 最容易搞反的一題</span>
+      <h2>如果人走了，錢還沒領完</h2>
+      <div class="wavy"></div>
+      <p>勞退和勞保在這件事上的答案<strong>完全相反</strong>，而且弄錯會直接影響遺產稅申報是否漏報。</p>
+    </div>
+
+    <div class="vs">
+      <div class="panel">
+        <span class="who">勞工退休金條例</span>
+        <h3>勞退個人專戶未領餘額</h3>
+        <dl>
+          <dt>遺產稅</dt><dd style="color:var(--full)">應計入遺產總額</dd>
+          <dt>所得稅</dt><dd style="color:var(--free)">遺屬因繼承取得，免所得稅</dd>
+        </dl>
+        <p>專戶裡是雇主提繳、勞工自提與歷年收益的累積，性質上屬勞工個人財產，所以是遺產。</p>
+      </div>
+      <div class="panel">
+        <span class="who">勞工保險條例</span>
+        <h3>勞保遺屬年金 · 遺屬津貼</h3>
+        <dl>
+          <dt>遺產稅</dt><dd style="color:var(--free)">不計入遺產總額</dd>
+          <dt>所得稅</dt><dd style="color:var(--free)">保險給付，免所得稅</dd>
+        </dl>
+        <p>性質是保障遺屬往後生活的保險給付，不是被繼承人留下的財產，因此不課遺產稅。</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>函釋依據</summary>
+      <div class="det-body">
+        <ul>
+          <li>財政部 94 年 9 月 30 日台財稅字第 09404571910 號令：勞工退休金個人專戶之退休金，係雇主與勞工歷年提繳及累積收益，屬勞工個人所有，勞工死亡時應併入遺產總額，依遺產及贈與稅法課徵遺產稅。</li>
+          <li>勞保遺屬年金給付、遺屬津貼因屬保險給付性質，不列入遺產總額。</li>
+          <li>參考：<a href="https://www.ntbk.gov.tw/singlehtml/8edee6a2f90d4254a5e8d38c1db38137?cntId=c73c77e319ec4e60b1e6ca3eac91b2c5">高雄國稅局說明</a></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 5 ══ -->
+  <section>
+    <div class="shead">
+      <span class="tag sky">第五格 · 退休之後還會遇到</span>
+      <h2>不只退休金這一項</h2>
+      <div class="wavy"></div>
+    </div>
+
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>規定</th><th>115 年度數字</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>股利所得</td><td>二擇一：合併計稅並按股利 8.5% 抵減稅額，或 28% 單一稅率分開計稅</td><td class="n">抵減上限 80,000／戶</td></tr>
+          <tr><td>利息所得</td><td>儲蓄投資特別扣除額，額度內定存利息免稅</td><td class="n">270,000／戶</td></tr>
+          <tr><td>綜所稅免稅額</td><td>每人</td><td class="n">101,000</td></tr>
+          <tr><td>標準扣除額</td><td>單身／有配偶</td><td class="n">136,000／272,000</td></tr>
+          <tr><td>最低稅負</td><td>基本所得額免稅額（由 670 萬調升）</td><td class="n">7,500,000</td></tr>
+          <tr><td>保險死亡給付</td><td>受益人與要保人非同一人，超過免稅額才計入基本所得額（由 3,330 萬調升）</td><td class="n">37,400,000</td></tr>
+          <tr><td>二代健保補充保費</td><td>計費 6 項為高額獎金、兼職薪資、執行業務收入、股利、利息、租金 —— <strong>退職所得不在其中</strong></td><td class="n">不適用</td></tr>
+          <tr><td>健保投保身分</td><td>退休後須變更：優先依附配偶或成年直系血親卑親屬為眷屬，否則至戶籍地公所以第六類地區人口加保</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>115 年度各項金額的公告出處</summary>
+      <div class="det-body">
+        <ul>
+          <li>財政部 114 年 11 月 27 日公告 115 年度綜合所得稅及所得基本稅額相關免稅額、扣除額、課稅級距及計算退職所得定額免稅之金額，於 116 年 5 月申報時適用。<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139">公告原文</a></li>
+          <li>健保投保身分：全民健康保險法第 10 條；<a href="https://www.mohw.gov.tw/cp-5020-63121-1.html">衛福部「退休健保怎麼辦」</a></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p>資料查證基準日 2026-08-16。稅法金額每遇消費者物價指數累計上漲逾 3% 即調整，實際申報前請再確認當年度財政部公告。</p>
+    <p>本頁為稅務規則的說明與試算工具，不構成個案稅務建議；涉及大額退休金領取方式規劃時，建議洽詢會計師或所屬國稅局。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var RULES = {
+    "115": { t1:206000, t2:414000, ann:894000, file:"2027 年 5 月申報" },
+    "114": { t1:198000, t2:398000, ann:859000, file:"2026 年 5 月申報（已過）" }
+  };
+  var year = "115";
+  var mode = "lump";
+
+  var nf = new Intl.NumberFormat("zh-TW");
+  function money(n){ return nf.format(Math.round(n)); }
+  function $(id){ return document.getElementById(id); }
+
+  var els = {
+    y115:$("y115"), y114:$("y114"), yearNote:$("yearNote"), ruleNote:$("ruleNote"),
+    mLump:$("mLump"), mInst:$("mInst"), mBoth:$("mBoth"),
+    years:$("years"), yearsOut:$("yearsOut"),
+    lump:$("lump"), lumpOut:$("lumpOut"),
+    inst:$("inst"), instOut:$("instOut"),
+    fYears:$("fYears"), fLump:$("fLump"), fInst:$("fInst"), fSpread:$("fSpread"),
+    segFree:$("segFree"), segHalf:$("segHalf"), segFull:$("segFull"),
+    oFree:$("oFree"), oTax:$("oTax"), oPct:$("oPct"),
+    verdict:$("verdict"), mute:$("mute"),
+    spread:$("spread"), spreadOut:$("spreadOut"), spreadVerdict:$("spreadVerdict"),
+    wage:$("wage"), wageOut:$("wageOut"), rate:$("rate"),
+    sAmt:$("sAmt"), sSave:$("sSave"), sSave20:$("sSave20"), sVerdict:$("sVerdict")
+  };
+
+  function splitLump(amount, exemptCap, halfCap){
+    var free = Math.min(amount, exemptCap);
+    var half = Math.min(Math.max(amount - exemptCap, 0), Math.max(halfCap - exemptCap, 0));
+    var full = Math.max(amount - halfCap, 0);
+    return { free:free, half:half, full:full, taxable: half/2 + full };
+  }
+
+  function render(){
+    var R = RULES[year];
+    var yrs = +els.years.value;
+    var lump = +els.lump.value;
+    var inst = +els.inst.value;
+
+    els.yearsOut.textContent = yrs;
+    els.lumpOut.textContent = money(lump);
+    els.instOut.textContent = money(inst);
+    els.yearNote.textContent = R.file;
+
+    var free = 0, half = 0, full = 0, taxable = 0, total = 0, deducted = 0;
+
+    if (mode === "lump") {
+      total = lump;
+      var s = splitLump(lump, R.t1 * yrs, R.t2 * yrs);
+      free = s.free; half = s.half; full = s.full; taxable = s.taxable;
+      deducted = s.free + s.half / 2;
+      els.ruleNote.textContent = nf.format(R.t1) + " × 年資免稅　|　" + nf.format(R.t2) + " × 年資以內半數計";
+    } else if (mode === "inst") {
+      total = inst;
+      free = Math.min(inst, R.ann);
+      full = Math.max(inst - R.ann, 0);
+      half = 0;
+      taxable = full;
+      deducted = free;
+      els.ruleNote.textContent = "全年領取總額減除 " + nf.format(R.ann);
+    } else {
+      total = lump + inst;
+      var ratio = total > 0 ? lump / total : 0;
+      var s2 = splitLump(lump, R.t1 * yrs * ratio, R.t2 * yrs * ratio);
+      var annDed = R.ann * (1 - ratio);
+      var instFree = Math.min(inst, annDed);
+      var instFull = Math.max(inst - annDed, 0);
+      free = s2.free + instFree;
+      half = s2.half;
+      full = s2.full + instFull;
+      taxable = s2.taxable + instFull;
+      deducted = free + half / 2;
+      els.ruleNote.textContent = "按一次領占比 " + Math.round(ratio * 100) + "% 攤算兩邊可減除金額";
+    }
+
+    var base = Math.max(total, 1);
+    function pct(v){ return (v / base * 100) + "%"; }
+    els.segFree.style.width = pct(free);
+    els.segHalf.style.width = pct(half);
+    els.segFull.style.width = pct(full);
+    els.segFree.textContent = free / base > 0.14 ? money(free) : "";
+    els.segHalf.textContent = half / base > 0.14 ? money(half) : "";
+    els.segFull.textContent = full / base > 0.14 ? money(full) : "";
+
+    els.oFree.textContent = money(deducted);
+    els.oTax.textContent = money(taxable);
+    var exemptPct = total > 0 ? (1 - taxable / total) * 100 : 100;
+    els.oPct.textContent = exemptPct.toFixed(1) + "%";
+
+    // 應稅比例超過三成 → 小丸子式的無言三直線
+    var taxRatio = total > 0 ? taxable / total : 0;
+    els.mute.classList.toggle("on", taxRatio > 0.3);
+
+    els.verdict.classList.remove("good", "warn");
+    if (total === 0) {
+      els.verdict.textContent = "把上面的滑桿拉出金額，看看免稅額度吃掉多少。";
+    } else if (taxable === 0) {
+      els.verdict.classList.add("good");
+      els.verdict.innerHTML = "太好了 —— 這筆 <strong>" + money(total) + "</strong> 元<strong>完全落在免稅範圍內</strong>，應計入的退職所得是 0 元，不會讓你的綜合所得增加一毛。";
+    } else {
+      if (taxRatio > 0.3) els.verdict.classList.add("warn");
+      els.verdict.innerHTML = "領到的 <strong>" + money(total) + "</strong> 元中，有 <strong>" + money(taxable) +
+        "</strong> 元要併入當年度綜合所得總額課稅，其餘 " + exemptPct.toFixed(1) +
+        "% 免稅。別忘了：退職所得<strong>不能</strong>再扣薪資所得特別扣除額。";
+    }
+
+    if (mode === "lump") {
+      els.fSpread.classList.add("on");
+      var n = +els.spread.value;
+      els.spreadOut.textContent = n;
+      var perYear = lump / n;
+      var taxPerYear = Math.max(perYear - R.ann, 0);
+      var totalTaxable = taxPerYear * n;
+      var saved = taxable - totalTaxable;
+      els.spreadVerdict.classList.remove("good", "warn");
+      if (lump === 0) {
+        els.spreadVerdict.textContent = "先設定一次領取金額，再看分期領的對照。";
+      } else if (saved > 0) {
+        els.spreadVerdict.classList.add("good");
+        els.spreadVerdict.innerHTML = "分 <strong>" + n + "</strong> 年領，每年約 " + money(perYear) +
+          " 元，每年可減除 " + money(R.ann) + " 元，累計應計入所得額降為 <strong>" + money(totalTaxable) +
+          "</strong> 元 —— 比一次領少 <strong>" + money(saved) + "</strong> 元，而且分散在各年度，邊際稅率也更低。";
+      } else if (saved < 0) {
+        els.spreadVerdict.classList.add("warn");
+        els.spreadVerdict.innerHTML = "分 <strong>" + n + "</strong> 年領反而較差：累計應計入所得額為 " +
+          money(totalTaxable) + " 元，比一次領多 " + money(-saved) +
+          " 元。年資夠長時，一次領的年資免稅額度可能比逐年的定額扣除更划算。";
+      } else {
+        els.spreadVerdict.innerHTML = "分 <strong>" + n + "</strong> 年領與一次領的應計入所得額相同（皆為 " +
+          money(totalTaxable) + " 元），此時可改看哪一種的邊際稅率較低。";
+      }
+    } else {
+      els.fSpread.classList.remove("on");
+    }
+  }
+
+  function renderSelf(){
+    var raw = +els.wage.value;
+    var wage = Math.min(raw, 150000);
+    var rate = +els.rate.value;
+    var yearly = wage * 0.06 * 12;
+    els.wageOut.textContent = money(raw);
+    els.sAmt.textContent = money(yearly);
+    els.sSave.textContent = money(yearly * rate);
+    els.sSave20.textContent = money(yearly * rate * 20);
+    els.sVerdict.innerHTML = "每月自提 <strong>" + money(wage * 0.06) + "</strong> 元，全年 " + money(yearly) +
+      " 元不計入薪資所得，在 " + Math.round(rate * 100) + "% 邊際稅率下當年度省 <strong>" +
+      money(yearly * rate) + "</strong> 元。" +
+      (raw > 150000 ? "（月薪已超過提繳工資分級表上限 150,000 元，自提以上限計算。）" : "") +
+      " 這筆錢將來領出來時仍屬退職所得，可再適用上面的年資免稅額。";
+  }
+
+  function setYear(y){
+    year = y;
+    els.y115.setAttribute("aria-pressed", String(y === "115"));
+    els.y114.setAttribute("aria-pressed", String(y === "114"));
+    render();
+  }
+
+  function setMode(m){
+    mode = m;
+    els.mLump.setAttribute("aria-pressed", String(m === "lump"));
+    els.mInst.setAttribute("aria-pressed", String(m === "inst"));
+    els.mBoth.setAttribute("aria-pressed", String(m === "both"));
+    els.fYears.classList.toggle("on", m !== "inst");
+    els.fLump.classList.toggle("on", m !== "inst");
+    els.fInst.classList.toggle("on", m !== "lump");
+    render();
+  }
+
+  els.y115.addEventListener("click", function(){ setYear("115"); });
+  els.y114.addEventListener("click", function(){ setYear("114"); });
+  els.mLump.addEventListener("click", function(){ setMode("lump"); });
+  els.mInst.addEventListener("click", function(){ setMode("inst"); });
+  els.mBoth.addEventListener("click", function(){ setMode("both"); });
+
+  ["years","lump","inst","spread"].forEach(function(id){
+    els[id].addEventListener("input", render);
+  });
+  els.wage.addEventListener("input", renderSelf);
+  els.rate.addEventListener("change", renderSelf);
+
+  setMode("lump");
+  renderSelf();
+})();
+</script>
+
+</body>
+</html>
